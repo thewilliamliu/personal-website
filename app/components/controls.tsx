@@ -6,16 +6,16 @@ import SpeedDial from 'app/components/speed-dial'
 // Top-right control cluster: speed dial (optional), background on/off,
 // plus theme and font toggles. Preferences persist in localStorage.
 export default function Controls({ showDial = true }: { showDial?: boolean }) {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
-  const [font, setFont] = useState<'sans' | 'serif'>('sans')
-  const [bgOn, setBgOn] = useState(true)
+  const [theme, setTheme] = useState<'dark' | 'light'>('light')
+  const [font, setFont] = useState<'sans' | 'serif'>('serif')
+  const [bgOn, setBgOn] = useState(false)
 
   useEffect(() => {
     const el = document.documentElement
     setTheme(el.dataset.theme === 'light' ? 'light' : 'dark')
     setFont(el.dataset.font === 'serif' ? 'serif' : 'sans')
     try {
-      setBgOn(localStorage.getItem('bg') !== 'off')
+      setBgOn(localStorage.getItem('bg') === 'on')
     } catch {}
   }, [])
 

@@ -47,7 +47,7 @@ export default function AizawaBackground() {
     // Background on/off (persisted by the controls cluster)
     let enabled = true
     try {
-      enabled = localStorage.getItem('bg') !== 'off'
+      enabled = localStorage.getItem('bg') === 'on'
     } catch {}
     const onBg = (ev: Event) => {
       const next = (ev as CustomEvent<boolean>).detail
