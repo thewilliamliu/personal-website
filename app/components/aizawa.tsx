@@ -44,6 +44,26 @@ export default function AizawaBackground() {
     }
     window.addEventListener('aizawa-speed', onSpeed)
 
+    // Background on/off (persisted by the controls cluster)
+    let enabled = true
+    try {
+      enabled = localStorage.getItem('bg') !== 'off'
+    } catch {}
+    const onBg = (ev: Event) => {
+      const next = (ev as CustomEvent<boolean>).detail
+      if (next === enabled) return
+      enabled = next
+      canvas.style.display = enabled ? '' : 'none'
+      if (enabled) {
+        ctx.fillStyle = colors.bg
+        ctx.fillRect(0, 0, width, height)
+        draw()
+      } else {
+        cancelAnimationFrame(raf)
+      }
+    }
+    window.addEventListener('site-bg', onBg)
+
     const onTheme = (ev: Event) => {
       colors =
         (ev as CustomEvent<string>).detail === 'light'
@@ -202,9 +222,10 @@ export default function AizawaBackground() {
       spin += 0.00024 * speed
       if (!prefersReduced) raf = requestAnimationFrame(draw)
     }
+    canvas.style.display = enabled ? '' : 'none'
     ctx.fillStyle = colors.bg
     ctx.fillRect(0, 0, width, height)
-    draw()
+    if (enabled) draw()
 
     return () => {
       cancelAnimationFrame(raf)
@@ -212,6 +233,7 @@ export default function AizawaBackground() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('aizawa-speed', onSpeed)
       window.removeEventListener('site-theme', onTheme)
+      window.removeEventListener('site-bg', onBg)
     }
   }, [])
 

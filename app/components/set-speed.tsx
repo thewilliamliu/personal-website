@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-// Sets the attractor speed when a page mounts (e.g. 0.1x on reading
+// Sets the attractor speed when a page mounts (e.g. 0.3x on reading
 // pages so the background stays calm). The dial can still override it.
 export default function SetSpeed({ value }: { value: number }) {
   useEffect(() => {

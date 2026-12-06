@@ -10,11 +10,11 @@ const PRESETS = [0.5, 1, 2, 3]
 // A small circular dial. Drag up/down to change the animation speed;
 // a plain click (no drag) cycles through preset speeds.
 export default function SpeedDial() {
-  const [speed, setSpeed] = useState(1)
+  const [speed, setSpeed] = useState(0.3)
   const dragging = useRef(false)
   const moved = useRef(false)
   const startY = useRef(0)
-  const startSpeed = useRef(1)
+  const startSpeed = useRef(0.3)
 
   // Stay in sync with speed set elsewhere (e.g. per-page defaults)
   useEffect(() => {

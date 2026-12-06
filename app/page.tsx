@@ -8,46 +8,34 @@ export default function Page() {
   return (
     <>
       <Controls showDial />
-      <SetSpeed value={1} />
+      <SetSpeed value={0.3} />
       {/* Scroll runway: scrolling rotates the attractor while the card stays put */}
       <div aria-hidden="true" className="h-[400vh]" />
       <main className="fixed inset-0 flex items-start justify-center p-3 pt-10 pb-20 md:items-center md:p-6 md:pb-6">
         <section className="w-full max-w-lg p-5 md:p-10">
-          <h1 className="mb-3 text-[17px] font-semibold ">
-            William Liu
-          </h1>
+          <h1 className="mb-3 text-[17px] font-semibold ">William Liu</h1>
 
           <p className="mb-4 font-[425] text-[13px] leading-[1.32]">
-            I&apos;m an undergrad studying mathematics at Princeton. Recently,
-            I&apos;ve been interested in knot theory, ML, graphs, and
-            market-making.
-          </p>
-
-          <p className="mb-4 font-[425] text-[13px] leading-[1.32]">
-            Big picture, I&apos;m excited about technological advancement, and
-            I aim to be a part of it. You can learn about what I want to do
-            with my life{' '}
+            I study mathematics at Princeton. I&apos;m interested in investing
+            and technology.{' '}
             <Link href="/inspirations" className={link}>
-              here
-            </Link>
-            .
+              Here
+            </Link>{' '}
+            are some things which inspire me broadly.
           </p>
 
           <p className="mb-4 font-[425] text-[13px] leading-[1.32]">
-            In a former life, I was a nationally ranked debater and a
-            YoungArts winner in classical violin.
+            In a former life, I was a national debate champion and a YoungArts
+            winner in violin.
           </p>
 
           <p className="mb-4 font-[425] text-[13px] leading-[1.32]">
-            In my spare hours, I chip away at my{' '}
+            I am a big fan of the humanities, and spend a lot of time roaming
+            bookstores. Here is my current{' '}
             <Link href="/reading" className={link}>
               reading list
             </Link>
-            . I also enjoy pickup basketball and travel photography.
-          </p>
-
-          <p className="mb-4 font-[425] text-[13px] leading-[1.32]">
-            You can{' '}
+            . You can also{' '}
             <a
               href="https://thewilliamliu.substack.com"
               target="_blank"
@@ -56,7 +44,7 @@ export default function Page() {
             >
               read my writing
             </a>{' '}
-            on Substack. For my technical skills, see my{' '}
+            on Substack. For technical stuff, see my{' '}
             <Link href="/coursework" className={link}>
               coursework
             </Link>{' '}
@@ -76,8 +64,8 @@ export default function Page() {
             I am currently based in <strong>Princeton, NJ</strong>.{' '}
             <a href="mailto:williamliu@princeton.edu" className={link}>
               Reach out
-            </a>{' '}
-            — would love to grab coffee and talk about the future.
+            </a>
+            !
           </p>
 
           <p className="font-[425] text-[13px] leading-[1.32]">

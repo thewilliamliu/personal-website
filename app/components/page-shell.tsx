@@ -14,7 +14,7 @@ export default function PageShell({
   return (
     <>
       <Controls />
-      <SetSpeed value={0.1} />
+      <SetSpeed value={0.3} />
       <div aria-hidden="true" className="h-[400vh]" />
       <main className="fixed inset-0 flex items-start justify-center p-3 pt-10 pb-20 md:items-center md:p-6 md:pb-6">
         <section className="w-full max-w-lg">

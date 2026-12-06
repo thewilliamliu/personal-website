@@ -1,20 +1,32 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import SpeedDial from 'app/components/speed-dial'
 
-// Top-right control cluster: speed dial (optional) with a "see the math"
-// hint, plus theme and font toggles. Preferences persist in localStorage.
+// Top-right control cluster: speed dial (optional), background on/off,
+// plus theme and font toggles. Preferences persist in localStorage.
 export default function Controls({ showDial = true }: { showDial?: boolean }) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [font, setFont] = useState<'sans' | 'serif'>('sans')
+  const [bgOn, setBgOn] = useState(true)
 
   useEffect(() => {
     const el = document.documentElement
     setTheme(el.dataset.theme === 'light' ? 'light' : 'dark')
     setFont(el.dataset.font === 'serif' ? 'serif' : 'sans')
+    try {
+      setBgOn(localStorage.getItem('bg') !== 'off')
+    } catch {}
   }, [])
+
+  const toggleBg = () => {
+    const next = !bgOn
+    setBgOn(next)
+    try {
+      localStorage.setItem('bg', next ? 'on' : 'off')
+    } catch {}
+    window.dispatchEvent(new CustomEvent('site-bg', { detail: next }))
+  }
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
@@ -40,15 +52,28 @@ export default function Controls({ showDial = true }: { showDial?: boolean }) {
 
   return (
     <div className="controls fixed bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-row items-center gap-2 md:bottom-auto md:left-auto md:right-6 md:top-6 md:translate-x-0 md:items-start">
-      {showDial && <SpeedDial />}
-      <Link
-        href="/attractor"
+      {showDial && bgOn && <SpeedDial />}
+      <button
+        type="button"
+        onClick={toggleBg}
         className={btn}
-        aria-label="The math behind the background"
-        title="The math behind the background"
+        aria-label={`Turn background ${bgOn ? 'off' : 'on'}`}
+        title={bgOn ? 'Turn background off' : 'Turn background on'}
       >
-        <span className="relative -top-[1px] text-[15px] leading-none">∫</span>
-      </Link>
+        {bgOn ? (
+          // sparkles / animation on
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+        ) : (
+          // crossed out
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M4 4l16 16" />
+          </svg>
+        )}
+      </button>
       <button
         type="button"
         onClick={toggleTheme}
