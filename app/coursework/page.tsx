@@ -2,23 +2,29 @@ import PageShell from 'app/components/page-shell'
 
 export const metadata = { title: 'Coursework' }
 
-// Grouped by department; * = in progress or subject to change
+// Grouped by department; * = in progress
 const groups: [string, string][][] = [
   [
-    ['MAT 345', 'Abstract Algebra*'],
-    ['MAT 385', 'Probability Theory*'],
+    ['MAT 345', 'Abstract Algebra'],
+    ['MAT 425', 'Measure Theory*'],
     ['MAT 215', 'Real Analysis'],
     ['MAT 217', 'Linear Algebra'],
     ['MAT 203', 'Vector Calculus'],
   ],
   [
+    ['COS 435', 'Reinforcement Learning*'],
     ['COS 226', 'Algorithms and Data Structures'],
-    ['PHY 207', 'Classical and Quantum Mechanics*'],
+    ['ECO 315', 'Topics in Macroeconomics*'],
   ],
   [
-    ['HIS 369', 'European Intellectual History'],
-    ['HUM 418', 'The Faust Tradition'],
-    ['PHI 301', 'Aristotle and His Successors'],
+    ['PHY 207', 'Classical and Quantum Mechanics'],
+    ['PHY 208', 'Principles of Quantum Mechanics*'],
+  ],
+  [
+    ['HUM 418', 'Faust'],
+    ['PHI 301', 'Aristotle'],
+    ['ENG 325', 'Milton'],
+    ['ENG 319', 'Shakespeare*'],
   ],
 ]
 
@@ -35,7 +41,7 @@ export default function Page() {
         </div>
       ))}
       <p className="mt-4 font-[425] text-[13px] leading-[1.32] opacity-70">
-        *In progress or subject to change.
+        *In progress.
       </p>
     </PageShell>
   )
