@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Controls from 'app/components/controls'
 import ScrollCard from 'app/components/scroll-card'
 import SetSpeed from 'app/components/set-speed'
+import ScrollRunway from 'app/components/scroll-runway'
 
 // Shared layout: attractor background + centered card with scroll hint.
 export default function PageShell({
@@ -15,7 +16,7 @@ export default function PageShell({
     <>
       <Controls />
       <SetSpeed value={0.3} />
-      <div aria-hidden="true" className="h-[400vh]" />
+      <ScrollRunway />
       <main className="fixed inset-0 flex items-start justify-center p-3 pt-10 pb-20 md:items-center md:p-6 md:pb-6">
         <section className="w-full max-w-lg">
           <ScrollCard>

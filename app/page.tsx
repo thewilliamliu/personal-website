@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Controls from 'app/components/controls'
 import SetSpeed from 'app/components/set-speed'
+import ScrollRunway from 'app/components/scroll-runway'
 
 const link = 'lnk'
 
@@ -9,8 +10,8 @@ export default function Page() {
     <>
       <Controls showDial />
       <SetSpeed value={0.3} />
-      {/* Scroll runway: scrolling rotates the attractor while the card stays put */}
-      <div aria-hidden="true" className="h-[400vh]" />
+      {/* Scrolling rotates the attractor; absent when the background is off */}
+      <ScrollRunway />
       <main className="fixed inset-0 flex items-start justify-center p-3 pt-10 pb-20 md:items-center md:p-6 md:pb-6">
         <section className="w-full max-w-lg p-5 md:p-10">
           <h1 className="mb-3 text-[17px] font-semibold ">William Liu</h1>
